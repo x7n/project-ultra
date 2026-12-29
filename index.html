@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project Ultra | The Origin</title>
+    <link rel="stylesheet" href="/src/ui/player.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main>
+      <canvas aria-label="The Origin, a silent cinematic"></canvas>
+      <h1>Project Ultra<span>The Origin</span></h1>
+      <aside></aside>
+      <p>Loading Project Ultra...</p>
+    </main>
+    <footer>
+      <button id="toggle" aria-label="Pause">Ⅱ</button>
+      <button id="replay" aria-label="Replay">↺</button>
+      <input
+        type="range"
+        min="0"
+        step="0.01"
+        value="0"
+        aria-label="Playback position"
+      />
+      <output></output>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  background: #01030a;
+  color: #effaff;
+  font-family: system-ui, sans-serif;
+}
+canvas {
+  display: block;
+}
+h1 {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  opacity: 0;
+  text-transform: uppercase;
+  font: 300 min(7vw, 10vh) system-ui;
+  text-align: center;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  text-shadow: 0 0 28px #5baeff;
+}
+span {
+  display: block;
+  margin-top: 2em;
+  font-size: max(11px, 0.25em);
+  letter-spacing: 0.66em;
+  color: #abdfff;
+}
+footer {
+  position: fixed;
+  bottom: max(2vh, env(safe-area-inset-bottom));
+  left: 5%;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+footer:hover,
+footer:focus-within {
+  opacity: 1;
+}
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 19px;
+  width: 42px;
+  height: 44px;
+  cursor: pointer;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  accent-color: #c0ecff;
+  height: 3px;
+}
+output {
+  font: 12px monospace;
+  margin-left: 10px;
+}
+main {
+  background: #01030a;
+}
+canvas {
+  filter: contrast(1.08) saturate(1.14);
+}
+main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse, transparent 45%, #02041266),
+    linear-gradient(transparent 63%, #010410cc);
+}
+p,
+aside {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  margin: 0 auto;
+  bottom: max(66px, 12vh);
+  text-align: center;
+  text-shadow:
+    0 1px 6px #000,
+    0 1px 3px #000;
+  font: 450 clamp(15px, 2vw, 27px)/1.4 system-ui;
+  text-wrap: balance;
+}
+aside {
+  top: 8%;
+  bottom: auto;
+  letter-spacing: 0.35em;
+  font: 16px monospace;
+}
+footer {
+  z-index: 2;
+}
+h1 {
+  z-index: 1;
+}
