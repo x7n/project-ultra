@@ -1,7 +1,13 @@
-import { createOrigin } from "./cinematics/scenes/origin";
-import { duration, titleOpacity } from "./cinematics/timeline/origin";
+import { createFilm } from "./cinematics/scenes/backstory";
+import { duration, shotAt, titleOpacity } from "./cinematics/timeline/origin";
 
-const render = await createOrigin(document.querySelector("canvas")!);
+const canvas = document.querySelector("canvas")!;
+const subtitle = document.querySelector("p")!;
+const year = document.querySelector("aside")!;
+const render = await createFilm(canvas).catch((error) => {
+  subtitle.textContent = "Unable to load the film. Check WebGL 2 and reload.";
+  throw error;
+});
 const title = document.querySelector("h1")!;
 const slider = document.querySelector("input")!;
 const output = document.querySelector("output")!;
@@ -16,9 +22,22 @@ let playing = true;
 let previous = performance.now();
 
 function draw() {
+  const { caption, id, u, fade } = shotAt(time);
   render(time);
+  canvas.style.opacity = String(
+    (0.28 + 0.72 * fade) * (1 - 0.78 * titleOpacity(time)),
+  );
+  subtitle.textContent = caption;
+  subtitle.style.opacity = String(
+    id === "sleep" ? Math.min(fade, Math.max(0, (0.45 - u) * 8)) : fade,
+  );
+  year.textContent =
+    id === "years"
+      ? "YEAR  " + String(Math.round(15 + u * 285)).padStart(3, "0")
+      : "";
+  year.style.opacity = String(fade);
   title.style.opacity = String(titleOpacity(time));
-  slider.value = String(time);
+  slider.value = String(Math.floor(time * 100) / 100);
   output.value = format(time) + " / " + format(duration);
 }
 

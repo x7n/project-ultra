@@ -1,14 +1,18 @@
-import { fitViewport } from "../../core/viewport";
+import type { Cast } from "../../rendering/cast";
 import * as T from "three";
 import { additive, dust, glow } from "../../effects/light";
 import { nameless } from "../../rendering/nameless";
 import { earth } from "../../rendering/earth";
 import { ease } from "../timeline/origin";
 
-export async function createOrigin(canvas: HTMLCanvasElement) {
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true });
+export async function createOrigin(
+  renderer: T.WebGLRenderer,
+  camera: T.PerspectiveCamera,
+  cast: Cast,
+  globe: Awaited<ReturnType<typeof earth>>,
+) {
   renderer.setClearColor(0x01030a);
-  const camera = new T.PerspectiveCamera(50, 1, 0.1, 150);
+
   const scene = new T.Scene();
   const key = new T.DirectionalLight(0xd7faff, 3);
   key.position.set(-5, 4, 2);
@@ -66,8 +70,8 @@ export async function createOrigin(canvas: HTMLCanvasElement) {
   );
   ring.rotation.x = 0.6;
   scene.add(flash, ring);
-  const hero = nameless();
-  const globe = await earth();
+  const hero = nameless(cast.creator);
+
   const dawn = glow(0x227bff, 10);
   scene.add(hero.body, hero.sparks, globe, dawn);
 
@@ -112,7 +116,6 @@ export async function createOrigin(canvas: HTMLCanvasElement) {
     };
   });
 
-  fitViewport(renderer, camera);
   return (t: number) => {
     camera.position.set(
       Math.sin(t * 0.25) * 1.5,
@@ -147,6 +150,7 @@ export async function createOrigin(canvas: HTMLCanvasElement) {
     dawn.position.copy(globe.position);
     dawn.position.z -= 0.2;
     dawn.scale.setScalar(16 * reveal * (1 - exit));
+    globe.children[0].rotation.y = t * 0.014;
     renderer.render(scene, camera);
   };
 }

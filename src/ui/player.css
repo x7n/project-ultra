@@ -62,3 +62,46 @@ output {
   font: 12px monospace;
   margin-left: 10px;
 }
+main {
+  background: #01030a;
+}
+canvas {
+  filter: contrast(1.08) saturate(1.14);
+}
+main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse, transparent 45%, #02041266),
+    linear-gradient(transparent 63%, #010410cc);
+}
+p,
+aside {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  margin: 0 auto;
+  bottom: max(66px, 12vh);
+  text-align: center;
+  text-shadow:
+    0 1px 6px #000,
+    0 1px 3px #000;
+  font: 450 clamp(15px, 2vw, 27px)/1.4 system-ui;
+  text-wrap: balance;
+}
+aside {
+  top: 8%;
+  bottom: auto;
+  letter-spacing: 0.35em;
+  font: 16px monospace;
+}
+footer {
+  z-index: 2;
+}
+h1 {
+  z-index: 1;
+}
